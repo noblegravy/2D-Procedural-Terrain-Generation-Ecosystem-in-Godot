@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://b826k0bepq27f"]
+
+[ext_resource type="Texture2D" uid="uid://b0vqy2p0ic0dr" path="res://assets/ores/stone.png" id="1_3v5nf"]
+[ext_resource type="Script" uid="uid://bc3bklqrw60do" path="res://scripts/ores.gd" id="1_dk086"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk086"]
+atlas = ExtResource("1_3v5nf")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h3gyu"]
+radius = 5.0
+
+[node name="Ore" type="Area2D"]
+script = ExtResource("1_dk086")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_dk086")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_h3gyu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
